@@ -3,7 +3,7 @@
 #![no_std]
 use soroban_sdk::{contract, contractimpl, Env, String};
 
-const RELEASE: &str = "1.28.0";
+const RELEASE: &str = "1.29.0";
 
 #[contract]
 pub struct Vault;
