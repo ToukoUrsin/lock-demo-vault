@@ -1,0 +1,30 @@
+# Every tag v* is built here and attested by GitHub (Sigstore, public Rekor log).
+# The Provenance Lock demo fleet accepts only wasm whose attestation comes from this file in this repo.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+jobs:
+  build:
+    # Self-hosted: this account cannot start GitHub-hosted runners. The certificate records
+    # "self-hosted" as the runner environment; a policy can require "github-hosted" instead.
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          stellar contract build
+          cp target/wasm32v1-none/release/lock_demo_vault.wasm vault.wasm
+          sha256sum vault.wasm
+      - name: Attest
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: vault.wasm
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: vault.wasm
