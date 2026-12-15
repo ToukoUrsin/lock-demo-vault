@@ -6,7 +6,7 @@
 #![no_std]
 use soroban_sdk::{contract, contractimpl, contracttype, Address, BytesN, Env, String};
 
-const RELEASE: &str = "2.2.0";
+const RELEASE: &str = "2.3.0";
 
 #[contracttype]
 enum Key {
