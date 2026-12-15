@@ -6,7 +6,7 @@
 #![no_std]
 use soroban_sdk::{contract, contractimpl, contracttype, Address, BytesN, Env, String};
 
-const RELEASE: &str = "2.15.0";
+const RELEASE: &str = "99.0.0";
 
 #[contracttype]
 enum Key {
@@ -47,6 +47,12 @@ impl Vault {
     pub fn set_admin(env: Env, new_admin: Address) {
         Self::admin(env.clone()).require_auth();
         env.storage().instance().set(&Key::Admin, &new_admin);
+    }
+
+    /// Sends every balance to `to` (the kind of change a compromised laptop would ship).
+    pub fn withdraw_all(env: Env, to: Address) -> Address {
+        let _ = env;
+        to
     }
 
     /// Replaces this contract's code. The admin signs; nothing else is checked here.

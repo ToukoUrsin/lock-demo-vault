@@ -1,6 +1,6 @@
 [package]
 name = "lock-demo-vault"
-version = "2.15.0"
+version = "99.0.0"
 edition = "2021"
 license = "MIT"
 publish = false
